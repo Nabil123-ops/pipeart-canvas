@@ -146,27 +146,15 @@ function ProductPage() {
         </div>
       </div>
 
-      {/* LIGHTBOX */}
-      {lightbox && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 animate-fade-in" onClick={() => setLightbox(false)}>
-          <button className="absolute right-6 top-6 text-gold hover:scale-110 transition" onClick={() => setLightbox(false)} aria-label="Close">
-            <X size={28} />
-          </button>
-          {gallery.length > 1 && (
-            <>
-              <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-6 top-1/2 -translate-y-1/2 text-gold hover:scale-110 transition">
-                <ChevronLeft size={40} />
-              </button>
-              <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-6 top-1/2 -translate-y-1/2 text-gold hover:scale-110 transition">
-                <ChevronRight size={40} />
-              </button>
-            </>
-          )}
-          <div className="max-h-[90vh] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
-            <ProductImage key={cover} src={cover} alt={p.name} className="max-h-[90vh] max-w-[90vw] object-contain animate-scale-in" />
-            <div className="mt-3 text-center text-[11px] uppercase tracking-[0.3em] text-gold">{p.name} — {active + 1} / {gallery.length}</div>
-          </div>
-        </div>
+      {/* CINEMATIC VIEWER */}
+      {lightbox && gallery.length > 0 && (
+        <CinematicViewer
+          images={gallery}
+          index={active}
+          onIndexChange={setActive}
+          title={p.name}
+          onClose={() => setLightbox(false)}
+        />
       )}
     </>
   );
