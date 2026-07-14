@@ -264,20 +264,31 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
       {total > 1 && (
         <div className="relative z-10 border-t border-gold/15 bg-black/60 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur">
           <div className="flex gap-2 overflow-x-auto">
-            {images.map((s, i) => (
-              <button
-                key={s + i}
-                onClick={() => onIndexChange(i)}
-                className={`tap-scale relative h-16 w-16 flex-none overflow-hidden rounded-md border transition ${
-                  i === index
-                    ? "border-gold shadow-[0_0_16px_-4px_oklch(0.82_0.13_85/0.7)]"
-                    : "border-white/10 opacity-60 hover:opacity-100"
-                }`}
-                aria-label={`View image ${i + 1}`}
-              >
-                <ProductImage src={s} alt="" className="h-full w-full object-cover" />
-              </button>
-            ))}
+            {images.map((s, i) => {
+              const thumbLoaded = !!loaded[s];
+              return (
+                <button
+                  key={s + i}
+                  onClick={() => onIndexChange(i)}
+                  className={`tap-scale relative h-16 w-16 flex-none overflow-hidden rounded-md border transition ${
+                    i === index
+                      ? "border-gold shadow-[0_0_16px_-4px_oklch(0.82_0.13_85/0.7)]"
+                      : "border-white/10 opacity-60 hover:opacity-100"
+                  }`}
+                  aria-label={`View image ${i + 1}`}
+                >
+                  {!thumbLoaded && <div className="skeleton-gold absolute inset-0" aria-hidden="true" />}
+                  <ProductImage
+                    src={s}
+                    alt=""
+                    onLoad={() => setLoaded((m) => ({ ...m, [s]: true }))}
+                    className={`h-full w-full object-cover transition-opacity duration-500 ${
+                      thumbLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
           <p className="mt-2 text-center text-[9px] uppercase tracking-[0.4em] text-muted-foreground">
             Pinch to zoom · Swipe to browse · Double-tap to focus
