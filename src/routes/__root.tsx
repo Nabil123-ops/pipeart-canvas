@@ -153,17 +153,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        <div className="flex min-h-screen flex-col pb-[calc(env(safe-area-inset-bottom)+64px)] md:pb-0">
+        <div className="flex min-h-screen flex-col pb-[calc(env(safe-area-inset-bottom)+80px)] md:pb-0">
           <SiteHeader />
-          <main className="flex-1"><Outlet /></main>
+          <main key={pathname} className="app-page flex-1"><Outlet /></main>
           <SiteFooter />
         </div>
         <MobileBottomNav />
         <WhatsAppFloat />
-        <Toaster theme="dark" position="top-center" />
+        <Toaster theme="dark" position="top-center" toastOptions={{ style: { background: "oklch(0.09 0 0)", border: "1px solid oklch(0.82 0.13 85 / 0.3)", color: "oklch(0.98 0 0)" } }} />
       </CartProvider>
     </QueryClientProvider>
   );
