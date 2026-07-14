@@ -23,9 +23,11 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [entered, setEntered] = useState(false);
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
 
   const total = images.length;
   const src = images[index];
+  const isLoaded = !!loaded[src];
 
   // touch / drag state
   const pointerStart = useRef<{ x: number; y: number; oX: number; oY: number } | null>(null);
