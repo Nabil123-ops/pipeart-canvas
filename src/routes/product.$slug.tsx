@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useProduct } from "@/lib/queries";
 import { ProductImage } from "@/components/ProductImage";
+import { CinematicViewer } from "@/components/CinematicViewer";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
