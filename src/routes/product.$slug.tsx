@@ -44,17 +44,6 @@ function ProductPage() {
 
   useEffect(() => { setActive(0); }, [slug]);
 
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(false);
-      if (e.key === "ArrowRight") setActive((i) => (i + 1) % Math.max(gallery.length, 1));
-      if (e.key === "ArrowLeft") setActive((i) => (i - 1 + gallery.length) % Math.max(gallery.length, 1));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox, gallery.length]);
-
   if (isLoading) return <div className="p-20 text-center text-muted-foreground">Loading...</div>;
   if (!p) return <div className="p-20 text-center">Not found. <Link to="/shop" className="text-gold">Back to shop</Link></div>;
 
