@@ -251,5 +251,40 @@ html { scroll-behavior: smooth; }
   .animate-spin-slow, .animate-spin-slower, .shimmer-gold, .text-gold-foil { animation: none !important; }
 }
 
+/* Gold shimmer skeleton */
+@keyframes shimmer-slide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-gold {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      100deg,
+      oklch(0.12 0.01 85 / 0.6) 0%,
+      oklch(0.22 0.04 85 / 0.55) 35%,
+      oklch(0.82 0.13 85 / 0.35) 50%,
+      oklch(0.22 0.04 85 / 0.55) 65%,
+      oklch(0.12 0.01 85 / 0.6) 100%
+    ),
+    linear-gradient(oklch(0.09 0 0), oklch(0.09 0 0));
+  background-size: 200% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer-slide 1.8s ease-in-out infinite;
+}
+.skeleton-gold::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 50%, oklch(0.82 0.13 85 / 0.08), transparent 70%),
+    repeating-linear-gradient(45deg, transparent 0 12px, oklch(0.82 0.13 85 / 0.04) 12px 13px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-gold { animation: none !important; }
+}
+
+
 
 

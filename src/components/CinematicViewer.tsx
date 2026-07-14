@@ -23,9 +23,11 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [entered, setEntered] = useState(false);
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
 
   const total = images.length;
   const src = images[index];
+  const isLoaded = !!loaded[src];
 
   // touch / drag state
   const pointerStart = useRef<{ x: number; y: number; oX: number; oY: number } | null>(null);
@@ -225,14 +227,27 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
             cursor: zoom > 1 ? "grab" : "zoom-in",
           }}
         >
+          {!isLoaded && (
+            <div
+              className="skeleton-gold pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(75vh,90%)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-gold/20"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-display text-3xl tracking-[0.4em] text-gold/40">PIPEART</span>
+              </div>
+            </div>
+          )}
           <ProductImage
             src={src}
             alt={title ?? "Product image"}
-            className={`max-h-[75vh] max-w-full select-none object-contain ${
-              zoom === 1 ? "animate-cine-zoom" : ""
-            }`}
+            priority
+            onLoad={() => setLoaded((m) => ({ ...m, [src]: true }))}
+            className={`max-h-[75vh] max-w-full select-none object-contain transition-opacity duration-500 ${
+              isLoaded ? "opacity-100" : "opacity-0"
+            } ${zoom === 1 && isLoaded ? "animate-cine-zoom" : ""}`}
           />
         </div>
+
 
         {total > 1 && (
           <button
@@ -249,20 +264,31 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
       {total > 1 && (
         <div className="relative z-10 border-t border-gold/15 bg-black/60 px-4 py-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur">
           <div className="flex gap-2 overflow-x-auto">
-            {images.map((s, i) => (
-              <button
-                key={s + i}
-                onClick={() => onIndexChange(i)}
-                className={`tap-scale relative h-16 w-16 flex-none overflow-hidden rounded-md border transition ${
-                  i === index
-                    ? "border-gold shadow-[0_0_16px_-4px_oklch(0.82_0.13_85/0.7)]"
-                    : "border-white/10 opacity-60 hover:opacity-100"
-                }`}
-                aria-label={`View image ${i + 1}`}
-              >
-                <ProductImage src={s} alt="" className="h-full w-full object-cover" />
-              </button>
-            ))}
+            {images.map((s, i) => {
+              const thumbLoaded = !!loaded[s];
+              return (
+                <button
+                  key={s + i}
+                  onClick={() => onIndexChange(i)}
+                  className={`tap-scale relative h-16 w-16 flex-none overflow-hidden rounded-md border transition ${
+                    i === index
+                      ? "border-gold shadow-[0_0_16px_-4px_oklch(0.82_0.13_85/0.7)]"
+                      : "border-white/10 opacity-60 hover:opacity-100"
+                  }`}
+                  aria-label={`View image ${i + 1}`}
+                >
+                  {!thumbLoaded && <div className="skeleton-gold absolute inset-0" aria-hidden="true" />}
+                  <ProductImage
+                    src={s}
+                    alt=""
+                    onLoad={() => setLoaded((m) => ({ ...m, [s]: true }))}
+                    className={`h-full w-full object-cover transition-opacity duration-500 ${
+                      thumbLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
           <p className="mt-2 text-center text-[9px] uppercase tracking-[0.4em] text-muted-foreground">
             Pinch to zoom · Swipe to browse · Double-tap to focus

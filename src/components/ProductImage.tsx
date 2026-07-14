@@ -9,9 +9,10 @@ type Props = {
   height?: number;
   priority?: boolean;
   sizes?: string;
+  onLoad?: () => void;
 };
 
-export function ProductImage({ src, alt, className, width = 1200, height = 1200, priority, sizes }: Props) {
+export function ProductImage({ src, alt, className, width = 1200, height = 1200, priority, sizes, onLoad }: Props) {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
@@ -41,6 +42,7 @@ export function ProductImage({ src, alt, className, width = 1200, height = 1200,
       sizes={sizes}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
+      onLoad={onLoad}
       // @ts-expect-error - valid HTML attribute, not yet in React types in all versions
       fetchpriority={priority ? "high" : "auto"}
     />
