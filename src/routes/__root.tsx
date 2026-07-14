@@ -156,11 +156,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col pb-[calc(env(safe-area-inset-bottom)+64px)] md:pb-0">
           <SiteHeader />
           <main className="flex-1"><Outlet /></main>
           <SiteFooter />
         </div>
+        <MobileBottomNav />
         <WhatsAppFloat />
         <Toaster theme="dark" position="top-center" />
       </CartProvider>
