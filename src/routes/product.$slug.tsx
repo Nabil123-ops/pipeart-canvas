@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useProduct } from "@/lib/queries";
 import { ProductImage } from "@/components/ProductImage";
+import { CinematicViewer } from "@/components/CinematicViewer";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/product/$slug")({
   head: ({ params }) => {
@@ -42,17 +43,6 @@ function ProductPage() {
   }, [p]);
 
   useEffect(() => { setActive(0); }, [slug]);
-
-  useEffect(() => {
-    if (!lightbox) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(false);
-      if (e.key === "ArrowRight") setActive((i) => (i + 1) % Math.max(gallery.length, 1));
-      if (e.key === "ArrowLeft") setActive((i) => (i - 1 + gallery.length) % Math.max(gallery.length, 1));
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [lightbox, gallery.length]);
 
   if (isLoading) return <div className="p-20 text-center text-muted-foreground">Loading...</div>;
   if (!p) return <div className="p-20 text-center">Not found. <Link to="/shop" className="text-gold">Back to shop</Link></div>;
@@ -156,27 +146,15 @@ function ProductPage() {
         </div>
       </div>
 
-      {/* LIGHTBOX */}
-      {lightbox && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 animate-fade-in" onClick={() => setLightbox(false)}>
-          <button className="absolute right-6 top-6 text-gold hover:scale-110 transition" onClick={() => setLightbox(false)} aria-label="Close">
-            <X size={28} />
-          </button>
-          {gallery.length > 1 && (
-            <>
-              <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-6 top-1/2 -translate-y-1/2 text-gold hover:scale-110 transition">
-                <ChevronLeft size={40} />
-              </button>
-              <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-6 top-1/2 -translate-y-1/2 text-gold hover:scale-110 transition">
-                <ChevronRight size={40} />
-              </button>
-            </>
-          )}
-          <div className="max-h-[90vh] max-w-[90vw]" onClick={(e) => e.stopPropagation()}>
-            <ProductImage key={cover} src={cover} alt={p.name} className="max-h-[90vh] max-w-[90vw] object-contain animate-scale-in" />
-            <div className="mt-3 text-center text-[11px] uppercase tracking-[0.3em] text-gold">{p.name} — {active + 1} / {gallery.length}</div>
-          </div>
-        </div>
+      {/* CINEMATIC VIEWER */}
+      {lightbox && gallery.length > 0 && (
+        <CinematicViewer
+          images={gallery}
+          index={active}
+          onIndexChange={setActive}
+          title={p.name}
+          onClose={() => setLightbox(false)}
+        />
       )}
     </>
   );

@@ -1,0 +1,49 @@
+{
+  "packageId": "com.pipeartbyfadi.shop",
+  "host": "pipeart.shop",
+  "name": "Pipeart · Pipes by Fady",
+  "launcherName": "Pipeart",
+  "display": "standalone",
+  "themeColor": "#000000",
+  "themeColorDark": "#000000",
+  "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
+  "backgroundColor": "#000000",
+  "enableNotifications": false,
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://pipeart.shop/brand/logo.jpg",
+  "maskableIconUrl": "https://pipeart.shop/brand/logo.jpg",
+  "monochromeIconUrl": "https://pipeart.shop/brand/logo.jpg",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "2.0.0",
+  "appVersionCode": 2,
+  "shortcuts": [
+    { "name": "Shop", "shortName": "Shop", "url": "/shop", "chosenIconUrl": "https://pipeart.shop/brand/logo.jpg" },
+    { "name": "Cart", "shortName": "Cart", "url": "/cart", "chosenIconUrl": "https://pipeart.shop/brand/logo.jpg" },
+    { "name": "Contact", "shortName": "Contact", "url": "/contact", "chosenIconUrl": "https://pipeart.shop/brand/logo.jpg" }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://pipeart.shop/site.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": { "enabled": false },
+    "playBilling": { "enabled": false }
+  },
+  "alphaDependencies": { "enabled": false },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "auto"
+}
