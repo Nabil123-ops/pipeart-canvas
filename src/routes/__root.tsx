@@ -167,6 +167,7 @@ function RootComponent() {
         <MobileBottomNav />
         <WhatsAppFloat />
         <Toaster theme="dark" position="top-center" toastOptions={{ style: { background: "oklch(0.09 0 0)", border: "1px solid oklch(0.82 0.13 85 / 0.3)", color: "oklch(0.98 0 0)" } }} />
+        <SplashScreen />
       </CartProvider>
     </QueryClientProvider>
   );
