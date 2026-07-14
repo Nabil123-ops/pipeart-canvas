@@ -73,12 +73,26 @@
 .dark { color-scheme: dark; }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * { border-color: var(--color-border); -webkit-tap-highlight-color: transparent; }
   html, body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
-  body { -webkit-font-smoothing: antialiased; }
+  body { -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; text-rendering: optimizeLegibility; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  main { -webkit-overflow-scrolling: touch; }
+  button, a { -webkit-touch-callout: none; }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; font-weight: 400; }
   ::selection { background: oklch(0.85 0.08 80 / 0.3); color: oklch(0.98 0 0); }
 }
+
+/* Native-app style page transition */
+@keyframes app-page-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.app-page { animation: app-page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* iOS-style press feedback */
+.tap-scale { transition: transform 0.15s ease; }
+.tap-scale:active { transform: scale(0.97); }
 
 @utility text-gold { color: var(--gold); }
 @utility bg-gold { background-color: var(--gold); }
