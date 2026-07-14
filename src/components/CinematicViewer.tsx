@@ -227,14 +227,27 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
             cursor: zoom > 1 ? "grab" : "zoom-in",
           }}
         >
+          {!isLoaded && (
+            <div
+              className="skeleton-gold pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(75vh,90%)] -translate-x-1/2 -translate-y-1/2 rounded-lg border border-gold/20"
+              aria-hidden="true"
+            >
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-display text-3xl tracking-[0.4em] text-gold/40">PIPEART</span>
+              </div>
+            </div>
+          )}
           <ProductImage
             src={src}
             alt={title ?? "Product image"}
-            className={`max-h-[75vh] max-w-full select-none object-contain ${
-              zoom === 1 ? "animate-cine-zoom" : ""
-            }`}
+            priority
+            onLoad={() => setLoaded((m) => ({ ...m, [src]: true }))}
+            className={`max-h-[75vh] max-w-full select-none object-contain transition-opacity duration-500 ${
+              isLoaded ? "opacity-100" : "opacity-0"
+            } ${zoom === 1 && isLoaded ? "animate-cine-zoom" : ""}`}
           />
         </div>
+
 
         {total > 1 && (
           <button
