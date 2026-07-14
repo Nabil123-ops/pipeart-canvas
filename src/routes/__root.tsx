@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { CartProvider } from "@/lib/cart";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { SplashScreen } from "@/components/SplashScreen";
 import { Toaster } from "sonner";
 
 function NotFoundComponent() {
