@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./atelier.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -284,7 +285,3 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .skeleton-gold { animation: none !important; }
 }
-
-
-
-

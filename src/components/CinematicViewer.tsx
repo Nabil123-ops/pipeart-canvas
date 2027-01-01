@@ -147,8 +147,7 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
       className={`fixed inset-0 z-[100] flex flex-col bg-black/98 backdrop-blur-2xl transition-all duration-500 ${
         entered ? "opacity-100" : "opacity-0"
       }`}
-      role="dialog"
-      aria-modal="true"
+      role="group"
       aria-label="Product image viewer"
     >
       {/* Ambient gold glow */}
@@ -158,7 +157,7 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
       />
 
       {/* Top bar */}
-      <div className="relative z-10 flex items-center justify-between px-5 pt-[calc(env(safe-area-inset-top)+14px)] pb-4">
+      <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-5 pt-[calc(env(safe-area-inset-top)+14px)] pb-4">
         <div className="min-w-0 flex-1">
           {title && (
             <p className="truncate font-display text-lg text-gold-grad">{title}</p>
@@ -201,7 +200,7 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
 
       {/* Stage */}
       <div
-        className="relative flex flex-1 items-center justify-center overflow-hidden"
+        className="relative flex min-h-0 flex-1 touch-none items-center justify-center overflow-hidden"
         onWheel={handleWheel}
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
@@ -242,7 +241,7 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
             alt={title ?? "Product image"}
             priority
             onLoad={() => setLoaded((m) => ({ ...m, [src]: true }))}
-            className={`max-h-[75vh] max-w-full select-none object-contain transition-opacity duration-500 ${
+            className={`h-full max-h-[75vh] w-full select-none object-contain transition-opacity duration-500 ${
               isLoaded ? "opacity-100" : "opacity-0"
             } ${zoom === 1 && isLoaded ? "animate-cine-zoom" : ""}`}
           />
@@ -291,7 +290,7 @@ export function CinematicViewer({ images, index, onIndexChange, title, onClose }
             })}
           </div>
           <p className="mt-2 text-center text-[9px] uppercase tracking-[0.4em] text-muted-foreground">
-            Pinch to zoom · Swipe to browse · Double-tap to focus
+            <span className="sm:hidden">Pinch to zoom · Swipe to browse</span><span className="hidden sm:inline">Arrows to browse · Esc to close</span>
           </p>
         </div>
       )}
